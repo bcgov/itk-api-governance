@@ -39,7 +39,7 @@ Use this ruleset for OpenAPI descriptions that will be provisioned or published 
 ### SDX R1 Style Guide
 
 R1 refers to the
-[SDX.R1.00 connection policy](/docs/default/component/peer-to-peer-techdocs/getting-started-with-p2p/setup-and-management/connection-resources/#sdxr000-policy ),
+[SDX.R1.00 connection policy](/docs/default/component/peer-to-peer-techdocs/getting-started-with-p2p/setup-and-management/connection-resources/#sdxr100-policy ),
 under which consumers request access to a service by choosing scopes from its OAD through Common SSO (CSS). See
 [Resource Scopes](/docs/default/component/sdx-api-standards-techdocs/#resource-scopes) in the SDX API
 Standard for what R1 means for an API's scopes.
