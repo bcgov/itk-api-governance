@@ -14,7 +14,7 @@ The SDX API Standard defines the requirements an API and its OpenAPI Description
 to be provisioned and published through SDX.
 
 For a broader overview, see
-[Secure Data Exchange (SDX)](/docs/default/component/connected-services-getting-started-techdocs/secure-data-exchange/)
+[Secure Data Exchange (SDX)](/docs/default/component/peer-to-peer-techdocs/)
 in the Getting Started with Connected Services documentation.
 
 ## Ownership
@@ -130,10 +130,10 @@ overrides the global declaration and MUST still include the SDX OAuth2 scheme.
 ### Resource Scopes
 
 This section applies to services whose SDX connections use the
-[SDX.R1.00 connection policy](/docs/default/component/aps-infra-platform-docs/how-to/sdx-connection-resources/#sdxr100-policy).
+[SDX.R1.00 connection policy](/docs/default/component/peer-to-peer-techdocs/getting-started-with-p2p/setup-and-management/connection-resources/#sdxr000-policy ).
 Under SDX.R1.00, clients authenticate with Common SSO (CSS) tokens, SDX exchanges tokens when a
 request crosses privacy zones, and access is granted through resource scopes. A consumer
-[requests access through CSS](/docs/default/component/aps-infra-platform-docs/how-to/sdx-connections/)
+[requests access through CSS](/docs/default/component/peer-to-peer-techdocs/getting-started-with-p2p/setup-and-management/connecting-a-service/)
 by choosing scopes from the service's OAD. The provider's Access Manager then approves or rejects
 that request in the SDX UI. The scopes in the OAD are therefore the access contract that consumers
 request and providers approve.
@@ -351,7 +351,7 @@ Example SDX metadata:
 ```yaml
 externalDocs:
   description: Secure Data Exchange API Standard
-  url: https://developer.gov.bc.ca/docs/default/component/secure-data-exchange-tech-docs/
+  url: https://developer.gov.bc.ca/docs/default/component/peer-to-peer-techdocs/
 ```
 
 SDX-related external API header handling:
