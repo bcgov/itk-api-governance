@@ -90,11 +90,14 @@ rules:
 
 ## Open A Pull Request
 
-Open the pull request against `main`. Include the source ruleset, the tests, and the generated files
+Open the pull request against `test`. Include the source ruleset, the tests, and the generated files
 in `dist/spectral/` and `techdocs/api-style-guides/docs/`.
 
 Every build updates the `# Generated:` timestamp in all of the generated rulesets. Leave out files
 where the timestamp is the only change.
 
-After a change is merged, it becomes available to API teams with the next ruleset release. See
+Merging to `test` publishes the TechDocs to the DevHub dev environment for checking. A maintainer then
+merges `test` into `main`, which publishes them to production.
+
+Ruleset changes become available to API teams with the next ruleset release. See
 [Ruleset Versions](techdocs/api-style-guides/docs/index.md#ruleset-versions).
