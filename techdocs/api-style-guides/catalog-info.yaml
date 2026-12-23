@@ -3,12 +3,12 @@ kind: Component
 metadata:
   name: api-style-guides
   title: API Style Guides
-  description: Generated API Governance Spectral style guides.
+  description: Style guides and Spectral rulesets for designing and validating APIs, including services on Secure Data Exchange (SDX).
   annotations:
     github.com/project-slug: bcgov/itk-api-governance
     backstage.io/techdocs-ref: dir:.
     bcgovpubcode.gov.bc.ca/ministry: CITZ
-    bcgovpubcode.gov.bc.ca/product_description: Generated API Governance Spectral style guides.
+    bcgovpubcode.gov.bc.ca/product_description: Style guides and Spectral rulesets for designing and validating APIs, including services on Secure Data Exchange (SDX).
     bcgovpubcode.gov.bc.ca/product_owner: Stainton, Drew
     bcgovpubcode.gov.bc.ca/hosting_platform: Not-Applicable
     backstage.io/source-template: template:default/docs-template
@@ -19,5 +19,5 @@ metadata:
     - style-guide
 spec:
   type: documentation
-  lifecycle: experimental
+  lifecycle: production
   owner: group:default/databc-aps
