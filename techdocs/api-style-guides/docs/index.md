@@ -17,6 +17,10 @@ appropriate for an API, or review the examples for valid and invalid OpenAPI pat
 
 ## Available Guides
 
+Contributions are welcome, including additional style guides. See
+[CONTRIBUTING.md](https://github.com/bcgov/itk-api-governance/blob/main/CONTRIBUTING.md) for how to
+propose and build one.
+
 ### Basic Style Guide
 
 The [Basic Style Guide](basic-style-guide.md) is the common baseline for OpenAPI quality. It

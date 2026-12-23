@@ -50,6 +50,10 @@ to ensure consistent API governance and linting behavior.
 For guidance on choosing a ruleset, configuring Spectral, and using the generated ruleset URLs, see
 [API Style Guides](techdocs/api-style-guides/docs/index.md).
 
+## Contributing
+
+Contributions are welcome, including additional style guides. See [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## Development
 
 ### Adding new Spectral rulesets
