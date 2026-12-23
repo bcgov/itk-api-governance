@@ -20,5 +20,5 @@ metadata:
     - spectral
 spec:
   type: documentation
-  lifecycle: experimental
+  lifecycle: production
   owner: group:default/databc-aps

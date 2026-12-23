@@ -7,7 +7,19 @@ levels, and examples stay aligned with the linting behaviour used by automated t
 Use these pages when you need to understand why a lint result was raised, decide which ruleset is
 appropriate for an API, or review the examples for valid and invalid OpenAPI patterns.
 
+## Who Should Use These Guides
+
+- **Any team designing an API** can use the Basic and Strict style guides. They describe good general
+  practices for OpenAPI descriptions and do not depend on SDX.
+- **Teams providing services on Secure Data Exchange (SDX)** should use the SDX style guides, which
+  build on the Basic Style Guide and add the requirements SDX checks when an API is registered.
+  Currently, that means the [SDX R1 Style Guide](#sdx-r1-style-guide).
+
 ## Available Guides
+
+Contributions are welcome, including additional style guides. See
+[CONTRIBUTING.md](https://github.com/bcgov/itk-api-governance/blob/main/CONTRIBUTING.md) for how to
+propose and build one.
 
 ### Basic Style Guide
 
@@ -34,12 +46,12 @@ rules for APIs published through Secure Data Exchange. It focuses on SDX Gateway
 OAuth2 security declarations, operation security requirements, and exclusion of SDX internal
 transport details from external API contracts.
 
-Use this ruleset for OpenAPI descriptions that will be provisioned or published through SDX.
+At this time, the only supported connection policy for SDX is SDX.R1.00, so use the SDX R1 Style Guide below.
 
 ### SDX R1 Style Guide
 
 R1 refers to the
-[SDX.R1.00 connection policy](/docs/default/component/peer-to-peer-techdocs/getting-started-with-p2p/setup-and-management/connection-resources/#sdxr100-policy ),
+[SDX.R1.00 connection policy](/docs/default/component/peer-to-peer-techdocs/getting-started-with-p2p/setup-and-management/connection-resources/#sdxr100-policy),
 under which consumers request access to a service by choosing scopes from its OAD through Common SSO (CSS). See
 [Resource Scopes](/docs/default/component/sdx-api-standards-techdocs/#resource-scopes) in the SDX API
 Standard for what R1 means for an API's scopes.
@@ -47,8 +59,8 @@ Standard for what R1 means for an API's scopes.
 The [SDX R1 Style Guide](sdx-r1-style-guide.md) extends the SDX Style Guide and adds rules for SDX
 resource scopes. Every SDX rule still applies.
 
-Use this ruleset for SDX services whose connections use the SDX.R1.00 policy. Start using it when you
-design the service's scopes, before you register the OAD with SDX.
+Use this ruleset for SDX services. Start using it when you design the service's
+scopes, before you register the OAD with SDX.
 
 ## Reading A Rule
 
@@ -62,13 +74,12 @@ Each rule page includes:
 
 ## Choosing A Ruleset
 
-Choose the lowest ruleset that matches the API's governance context:
+For services provided on SDX, use **SDX R1**. It includes every rule in the SDX ruleset.
+
+For other APIs, choose based on how much enforcement the team wants:
 
 - Use **Basic** for broad OpenAPI quality and shared API governance conventions.
 - Use **Strict** when documentation completeness and stronger enforcement are required.
-- Use **SDX** when the API must satisfy Secure Data Exchange provisioning requirements.
-- Use **SDX R1** when an SDX service's connections use the SDX.R1.00 policy, where consumers request
-  access by scope.
 
 ## Using The Rulesets
 
@@ -92,14 +103,7 @@ extends:
   - https://raw.githubusercontent.com/bcgov/itk-api-governance/dev-ruleset-v1.0.0/dist/spectral/strict-ruleset.yaml
 ```
 
-For APIs published through SDX, extend the SDX ruleset:
-
-```yaml
-extends:
-  - https://raw.githubusercontent.com/bcgov/itk-api-governance/dev-ruleset-v1.1.0/dist/spectral/sdx-ruleset.yaml
-```
-
-For SDX APIs that use resource scopes, extend the SDX R1 ruleset:
+For services provided on SDX, extend the SDX R1 ruleset:
 
 ```yaml
 extends:

@@ -104,6 +104,7 @@ An OAD with environment-specific URLs will need to be uploaded for each SDX envi
     Operations, security requirements, and scopes are expected to remain consistent across
     environments for the same OAD version; changes to those parts of the contract should typically be
     published as a different OAD version.
+
 <!-- markdownlint-enable MD046 -->
 
 ### OAuth2 Security Scheme
@@ -130,7 +131,7 @@ overrides the global declaration and MUST still include the SDX OAuth2 scheme.
 ### Resource Scopes
 
 This section applies to services whose SDX connections use the
-[SDX.R1.00 connection policy](/docs/default/component/peer-to-peer-techdocs/getting-started-with-p2p/setup-and-management/connection-resources/#sdxr100-policy ).
+[SDX.R1.00 connection policy](/docs/default/component/peer-to-peer-techdocs/getting-started-with-p2p/setup-and-management/connection-resources/#sdxr100-policy).
 Under SDX.R1.00, clients authenticate with Common SSO (CSS) tokens, SDX exchanges tokens when a
 request crosses privacy zones, and access is granted through resource scopes. A consumer
 [requests access through CSS](/docs/default/component/peer-to-peer-techdocs/getting-started-with-p2p/setup-and-management/connecting-a-service/)
@@ -260,8 +261,24 @@ OAD documents that omit `x-csbc-api-standard` are validated against the ruleset 
 configured to use, which is normally the latest. If `x-csbc-api-standard` names a version that SDX
 does not support, registration fails, and the OAD must be updated to a supported version.
 
+The version MUST also include the ruleset that the SDX environment is configured to apply. The SDX
+rulesets were introduced in `v1.1.0`:
+
+| Ruleset version | Basic | Strict | SDX | SDX R1 |
+| --------------- | ----- | ------ | --- | ------ |
+| `v1.0.0`        | Yes   | Yes    | No  | No     |
+| `v1.1.0`        | Yes   | Yes    | Yes | Yes    |
+
+If the version does not include the environment's ruleset, registration fails
+with a validation error on `info.x-csbc-api-standard` that names the version and
+the ruleset. For example, an OAD that declares `v1.0.0` is rejected by an
+environment that applies the SDX R1 ruleset.
+
 When SDX registers the OAD, it sets `x-csbc-api-standard` and `x-csbc-api-standard-ruleset` to the
-ruleset version and ruleset that were used.
+ruleset version and ruleset that were used. SDX determines which ruleset applies. Any
+`x-csbc-api-standard-ruleset` value in the submitted OAD is ignored and replaced with the ruleset
+that was used. The property can be left in place when resubmitting an OAD that was downloaded from
+SDX.
 
 ### Example OAD
 
@@ -318,10 +335,14 @@ paths:
 
 ## SDX Processing
 
-!!! note "Proposed behaviour, not current state" 
-    This section describes proposed behaviour for SDX processing of OADs. 
-    With the exception of the `x-csbc-api-standard` and `x-csbc-api-standard-ruleset` 
+<!-- markdownlint-disable MD046 -->
+<!-- prettier-ignore -->
+!!! note "Proposed behaviour, not current state"
+    This section describes proposed behaviour for SDX processing of OADs.
+    With the exception of the `x-csbc-api-standard` and `x-csbc-api-standard-ruleset`
     metadata, the described behaviour is not currently implemented.
+
+<!-- markdownlint-enable MD046 -->
 
 When SDX loads or imports a provided OAD, SDX will update and add SDX-specific metadata so that the
 API can be published consistently through SDX and downstream catalogues.

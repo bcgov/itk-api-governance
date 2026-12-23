@@ -21,7 +21,7 @@ Current TechDocs components:
 
 | Component                                       | Description                                            |
 | ----------------------------------------------- | ------------------------------------------------------ |
-| [api-style-guides](techdocs/api-style-guides)   | Generated API Governance Spectral style guides         |
+| [api-style-guides](techdocs/api-style-guides)   | Style guides and Spectral rulesets for designing APIs  |
 | [sdx-api-standards](techdocs/sdx-api-standards) | Secure Data Exchange (SDX) API standards documentation |
 
 ### Publishing TechDocs
@@ -49,6 +49,10 @@ to ensure consistent API governance and linting behavior.
 
 For guidance on choosing a ruleset, configuring Spectral, and using the generated ruleset URLs, see
 [API Style Guides](techdocs/api-style-guides/docs/index.md).
+
+## Contributing
+
+Contributions are welcome, including additional style guides. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Development
 
